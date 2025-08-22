@@ -3,6 +3,7 @@ package cmd
 import (
 	"flag"
 	"fmt"
+	"rsshub/app"
 	"rsshub/cli/control"
 	"rsshub/internal/config"
 	"time"
@@ -22,6 +23,10 @@ func SetInterval(args []string) error {
 	d, err := time.ParseDuration(*duration)
 	if err != nil {
 		return fmt.Errorf("invalid duration: %w", err)
+	}
+
+	if d < app.MinInterval || d > app.MaxInterval {
+		return fmt.Errorf("interval must be between %s and %s", app.MinInterval, app.MaxInterval)
 	}
 
 	c := control.NewClient(config.Load().ControlAddr)

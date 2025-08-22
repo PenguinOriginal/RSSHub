@@ -7,6 +7,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"rsshub/app"
 	"rsshub/domain"
 	"time"
 )
@@ -50,9 +51,15 @@ func (s *Server) handleSetInterval(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "bad request", http.StatusBadRequest)
 		return
 	}
+
 	d, err := time.ParseDuration(req.Duration)
 	if err != nil {
 		http.Error(w, fmt.Sprintf("invalid duration: %v", err), http.StatusBadRequest)
+		return
+	}
+
+	if d < app.MinInterval || d > app.MaxInterval {
+		http.Error(w, fmt.Sprintf("interval must be between %d and %d", app.MinInterval, app.MaxInterval), http.StatusBadRequest)
 		return
 	}
 
@@ -71,6 +78,11 @@ func (s *Server) handleSetWorkers(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "bad request", http.StatusBadRequest)
 		return
 	}
+	if req.Workers < app.MinWorkers || req.Workers > app.MaxWorkers {
+		http.Error(w, fmt.Sprintf("workers must be between %d and %d", app.MinWorkers, app.MaxWorkers), http.StatusBadRequest)
+		return
+	}
+
 	old := s.agg.CurrentWorkers()
 	if err := s.agg.Resize(req.Workers); err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)

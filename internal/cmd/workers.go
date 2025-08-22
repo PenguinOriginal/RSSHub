@@ -3,6 +3,7 @@ package cmd
 import (
 	"flag"
 	"fmt"
+	"rsshub/app"
 	"rsshub/cli/control"
 	"rsshub/internal/config"
 )
@@ -14,7 +15,7 @@ func SetWorkers(args []string) error {
 		return err
 	}
 
-	if *count <= 0 || *count > 15 {
+	if *count < app.MinWorkers || *count > app.MaxWorkers {
 		return fmt.Errorf("number of workers should be between 1 and 15")
 	}
 

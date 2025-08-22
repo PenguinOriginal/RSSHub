@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"errors"
+	"fmt"
 	"rsshub/domain"
 	"sync"
 	"time"
@@ -106,6 +107,9 @@ func (a *AggregatorService) Stop() error {
 }
 
 func (a *AggregatorService) SetInterval(d time.Duration) {
+	if d < MinInterval || d > MaxInterval {
+		return
+	}
 	// lock to make sure multiple goroutines wont change interval at the same time
 	a.mu.Lock()
 	defer a.mu.Unlock()
@@ -130,8 +134,8 @@ func (a *AggregatorService) SetInterval(d time.Duration) {
 
 func (a *AggregatorService) Resize(workers int) error {
 	// valiidate input must bel greater than 0
-	if workers <= 0 {
-		return errors.New("workers must be > 0")
+	if workers < MinWorkers || workers > MaxWorkers {
+		return fmt.Errorf("workers must be between %d and %d", MinWorkers, MaxWorkers)
 	}
 
 	// lock to make sure multiple goroutines wont change workers quantity at the same time
