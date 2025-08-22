@@ -46,8 +46,8 @@ func (r *Repository) AddFeed(ctx context.Context, name, url string) error {
 	return err
 }
 
-func (r *Repository) DeleteFeed(ctx context.Context, name string) (int64, error) {
-	res, err := r.db.ExecContext(ctx, `DELETE FROM feeds WHERE name = $1`, name)
+func (r *Repository) DeleteFeed(ctx context.Context, feedID string) (int64, error) {
+	res, err := r.db.ExecContext(ctx, `DELETE FROM feeds WHERE id = $1`, feedID)
 	if err != nil {
 		return 0, err
 	}

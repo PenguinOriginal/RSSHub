@@ -4,11 +4,12 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"strings"
+
 	"rsshub/adapter/postgres"
 	"rsshub/internal/config"
 	"rsshub/internal/db"
 	"rsshub/internal/helper"
-	"strings"
 )
 
 func Add(args []string) error {

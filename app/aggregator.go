@@ -4,9 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"rsshub/domain"
 	"sync"
 	"time"
+
+	"rsshub/domain"
 )
 
 type AggregatorService struct {

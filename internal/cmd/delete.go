@@ -35,7 +35,12 @@ func Delete(args []string) error {
 		return err
 	}
 
-	rows, err := repo.DeleteFeed(context.Background(), name)
+	feed, err := repo.GetFeedByName(context.Background(), name)
+	if err != nil {
+		return fmt.Errorf("feed %q not found", name)
+	}
+
+	rows, err := repo.DeleteFeed(context.Background(), feed.ID)
 	if err != nil {
 		return fmt.Errorf("could not delete feed %q: %w", name, err)
 	}

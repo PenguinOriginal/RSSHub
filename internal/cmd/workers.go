@@ -3,6 +3,7 @@ package cmd
 import (
 	"flag"
 	"fmt"
+
 	"rsshub/app"
 	"rsshub/cli/control"
 	"rsshub/internal/config"
