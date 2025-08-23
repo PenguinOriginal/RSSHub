@@ -19,6 +19,10 @@ func Delete(args []string) error {
 		return err
 	}
 
+	if fset.NArg() > 0 {
+		return fmt.Errorf("unexpected arguments: %v", fset.Args())
+	}
+
 	if strings.TrimSpace(name) == "" {
 		return fmt.Errorf("--name is required")
 	}

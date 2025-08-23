@@ -17,6 +17,9 @@ func SetInterval(args []string) error {
 		return err
 	}
 
+	if fs.NArg() > 0 {
+		return fmt.Errorf("unexpected arguments: %v", fs.Args())
+	}
 	if *duration == "" {
 		return fmt.Errorf("usage: rsshub set-interval --duration 2m")
 	}

@@ -21,6 +21,10 @@ func Articles(args []string) error {
 		return err
 	}
 
+	if fset.NArg() > 0 {
+		return fmt.Errorf("unexpected arguments: %v", fset.Args())
+	}
+
 	if strings.TrimSpace(feedName) == "" {
 		return fmt.Errorf("--feed-name is required")
 	}

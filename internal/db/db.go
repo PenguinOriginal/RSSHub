@@ -2,6 +2,7 @@ package db
 
 import (
 	"database/sql"
+	"errors"
 	"fmt"
 	"time"
 
@@ -16,11 +17,16 @@ func OpenDB(cfg config.Config) (*sql.DB, error) {
 	if err != nil {
 		return nil, err
 	}
-	dbConn.SetMaxOpenConns(10)
-	dbConn.SetMaxIdleConns(10)
-	dbConn.SetConnMaxLifetime(30 * time.Minute)
-	if err := dbConn.Ping(); err != nil {
-		return nil, err
+	dbConn.SetMaxOpenConns(10)                  // Limit to 10 open connections
+	dbConn.SetMaxIdleConns(10)                  // Allow up to 10 idle connections
+	dbConn.SetConnMaxLifetime(30 * time.Minute) // Recycle connections every 30 minutes
+
+	// Minimal reconnection logic
+	for i := 0; i < 3; i++ {
+		if err := dbConn.Ping(); err == nil {
+			return dbConn, nil
+		}
+		time.Sleep(time.Second * time.Duration(i+1)) // 1s, 2s, 3s
 	}
-	return dbConn, nil
+	return nil, errors.New("failed to connect after 3 attempts")
 }

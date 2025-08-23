@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-
 	"rsshub/internal/cmd"
 	"rsshub/internal/helper"
 
@@ -23,7 +22,11 @@ func main() {
 	var err error
 	switch cmdName {
 	case "--help", "-h", "help":
-		helper.PrintHelp()
+		if len(args) > 0 {
+			err = fmt.Errorf("unexpected arguments: %v", args)
+		} else {
+			helper.PrintHelp()
+		}
 	case "fetch":
 		err = cmd.Fetch(args)
 	case "add":

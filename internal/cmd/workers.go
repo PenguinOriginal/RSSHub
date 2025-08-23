@@ -16,6 +16,10 @@ func SetWorkers(args []string) error {
 		return err
 	}
 
+	if fs.NArg() > 0 {
+		return fmt.Errorf("unexpected arguments: %v", fs.Args())
+	}
+
 	if *count < app.MinWorkers || *count > app.MaxWorkers {
 		return fmt.Errorf("number of workers should be between 1 and 15")
 	}

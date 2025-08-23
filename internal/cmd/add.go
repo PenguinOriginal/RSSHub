@@ -22,6 +22,10 @@ func Add(args []string) error {
 		return err
 	}
 
+	if fset.NArg() > 0 {
+		return fmt.Errorf("unexpected arguments: %v", fset.Args())
+	}
+
 	if strings.TrimSpace(name) == "" || strings.TrimSpace(feedURL) == "" {
 		return fmt.Errorf("both --name and --url are required")
 	}

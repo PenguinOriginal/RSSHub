@@ -18,6 +18,10 @@ func List(args []string) error {
 		return err
 	}
 
+	if fset.NArg() > 0 {
+		return fmt.Errorf("unexpected arguments: %v", fset.Args())
+	}
+
 	cfg := config.Load()
 	database, err := db.OpenDB(cfg)
 	if err != nil {
